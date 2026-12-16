@@ -17,7 +17,7 @@ jobs:
           if [ ! -f "build.gradle.kts" ] && [ ! -f "build.gradle" ]; then
             SUBDIR=$(find . -maxdepth 2 \( -name "build.gradle.kts" -o -name "build.gradle" \) -exec dirname {} \; | head -n 1)
             if [ -n "$SUBDIR" ] && [ "$SUBDIR" != "." ]; then
-              cp -r "$SUBDIR"/. .
+              cp -rf "$SUBDIR"/. .
             fi
           fi
 
@@ -26,6 +26,12 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+
+      - name: Create debug keystore
+        run: |
+          if [ ! -f "debug.keystore" ]; then
+            keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
