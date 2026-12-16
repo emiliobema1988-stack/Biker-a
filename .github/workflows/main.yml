@@ -13,7 +13,7 @@ jobs:
       - name: Unzip project
         run: |
           ZIPFILE=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
-          unzip -q "$ZIPFILE"
+          unzip -qo "$ZIPFILE"
           if [ ! -f "build.gradle.kts" ] && [ ! -f "build.gradle" ]; then
             SUBDIR=$(find . -maxdepth 2 \( -name "build.gradle.kts" -o -name "build.gradle" \) -exec dirname {} \; | head -n 1)
             if [ -n "$SUBDIR" ] && [ "$SUBDIR" != "." ]; then
